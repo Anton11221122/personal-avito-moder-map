@@ -509,9 +509,15 @@ html, body {
 </div>
 
 <script>
-const LAT = 55.959107;
-const LNG = 37.206800;
-const ZOOM = 17;
+const POINTS = {
+  '1': { lat: 55.959107, lng: 37.206800, zoom: 17, label: 'Волоколамское шоссе, 6 км' },
+  '2': { lat: 55.817375, lng: 37.305965, zoom: 17, label: 'СНТ Красногорский Садовод-1, 50' }
+};
+const _p = new URLSearchParams(location.search).get('p');
+const _pt = POINTS[_p] || POINTS['1'];
+const LAT = _pt.lat;
+const LNG = _pt.lng;
+const ZOOM = _pt.zoom;
 const BASE_ARROW_DEG = 30;
 
 const ARROW_OFFSET_X = 0;
